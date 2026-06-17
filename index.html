@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>お店専用・QRコード作成ツール</title>
+    <style>
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background: #f0f8ff; padding: 40px; text-align: center; color: #333; }
+        .container { max-width: 500px; margin: 0 auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { font-size: 22px; color: #4682B4; margin-bottom: 20px; }
+        input[type="text"] { width: 100%; padding: 12px; font-size: 16px; border: 2px solid #b0c4de; border-radius: 8px; margin-bottom: 20px; box-sizing: border-box; }
+        button { background: #4682B4; color: white; border: none; padding: 12px 24px; font-size: 16px; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%; }
+        button:hover { background: #36648B; }
+        #qrcode-area { margin-top: 30px; display: flex; justify-content: center; }
+        p { font-size: 12px; color: #666; margin-top: 15px; }
+    </style>
+    <!-- QRコードを自動生成してくれる世界共通の安全なプログラム（部品）を読み込みます -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h1>オリジナルQRコード作成機 ❄️</h1>
+    <input type="text" id="url-input" placeholder="ここにURLを入力（例：https://〜）">
+    <button onclick="generateQR()">QRコードをパッと作る！</button>
+    
+    <div id="qrcode-area"></div>
+    <p id="info-text" style="display:none;">※画像を右クリック（スマホは長押し）で保存できます！</p>
+</div>
+
+<script>
+    let qrcode = null;
+    function generateQR() {
+        const urlValue = document.getElementById("url-input").value;
+        const qrArea = document.getElementById("qrcode-area");
+        
+        if (!urlValue) {
+            alert("URLを入力してください！");
+            return;
+        }
+        
+        // 前に作ったQRコードがあれば一回消す
+        qrArea.innerHTML = "";
+        
+        // 新しくQRコードを描き出す
+        qrcode = new QRCode(qrArea, {
+            text: urlValue,
+            width: 256,
+            height: 256,
+            colorDark : "#000000",
+            colorLight : "#ffffff",
+            correctLevel : QRCode.CorrectLevel.H
+        });
+        
+        document.getElementById("info-text").style.display = "block";
+    }
+</script>
+
+</body>
+</html>
